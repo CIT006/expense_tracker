@@ -14,16 +14,16 @@ class Database {
         $isLocalhost = in_array($_SERVER['SERVER_NAME'] ?? '', ['localhost', '127.0.0.1', '::1']);
         
         if ($isLocalhost) {
-            $this->host     = 'localhost';
-            $this->db_name  = 'expense_tracker';
-            $this->username = 'root';
+            $this->host     = '';
+            $this->db_name  = '';
+            $this->username = '';
             $this->password = '';
         } else {
             // รองรับ environment variables (ปลอดภัยกว่า hardcode)
-            $this->host     = getenv('DB_HOST')     ?: 'sql100.infinityfree.com';
-            $this->db_name  = getenv('DB_NAME')     ?: 'if0_41301171_expense_tracker1';
-            $this->username = getenv('DB_USER')     ?: 'if0_41301171';
-            $this->password = getenv('DB_PASSWORD') ?: 'uTP7MF8HABb';
+            $this->host     = getenv('DB_HOST')     ?: '';
+            $this->db_name  = getenv('DB_NAME')     ?: '';
+            $this->username = getenv('DB_USER')     ?: '';
+            $this->password = getenv('DB_PASSWORD') ?: '';
         }
     }
 
